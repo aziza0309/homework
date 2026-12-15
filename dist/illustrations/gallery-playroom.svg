@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#FFF8EB"/>
+  <rect x="60" y="40" width="280" height="220" rx="20" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="6"/>
+  <circle cx="240" cy="110" r="36" fill="#FDE047"/>
+  <path d="M60 220 Q150 175 230 210 T340 205 L340 260 L60 260 Z" fill="#86EFAC"/>
+  <rect x="390" y="70" width="350" height="280" rx="18" fill="#FEF3C7" stroke="#FCD34D" stroke-width="4"/>
+  <rect x="420" y="105" width="90" height="70" rx="10" fill="#FB923C"/>
+  <rect x="525" y="105" width="90" height="70" rx="10" fill="#34D399"/>
+  <rect x="630" y="105" width="80" height="70" rx="10" fill="#60A5FA"/>
+  <rect x="420" y="195" width="290" height="22" rx="11" fill="#FDE68A"/>
+  <rect x="420" y="235" width="130" height="85" rx="14" fill="#FCA5A5"/>
+  <rect x="565" y="235" width="145" height="85" rx="14" fill="#A78BFA"/>
+  <ellipse cx="400" cy="435" rx="330" ry="48" fill="#FDE68A" opacity="0.55"/>
+  <rect x="120" y="340" width="150" height="90" rx="16" fill="#D97706"/>
+  <rect x="135" y="325" width="120" height="22" rx="8" fill="#F59E0B"/>
+  <circle cx="350" cy="390" r="38" fill="#F43F5E"/>
+  <circle cx="430" cy="400" r="32" fill="#10B981"/>
+  <polygon points="550,350 610,430 490,430" fill="#3B82F6"/>
+  <rect x="640" y="365" width="60" height="60" rx="12" fill="#FBBF24"/>
+</svg>
