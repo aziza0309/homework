@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ToastProvider } from '@/components/ui/Toast';
 import { AppSettingsProvider } from '@/context/AppSettings';
+import { AdminGate } from '@/components/AdminGate';
 import LandingPage from '@/pages/LandingPage';
 import AdminLayout from '@/pages/admin/AdminLayout';
 import DashboardPage from '@/pages/admin/DashboardPage';
@@ -42,7 +43,7 @@ export default function App() {
             <Route path="/gallery" element={<LandingPage />} />
             <Route path="/team" element={<LandingPage />} />
             <Route path="/contacts" element={<LandingPage />} />
-            <Route path="/admin" element={<AdminLayout />}>
+            <Route path="/admin" element={<AdminGate><AdminLayout /></AdminGate>}>
               <Route index element={<DashboardPage />} />
               <Route path="children" element={<ChildrenPage />} />
               <Route path="children/:id" element={<ChildProfilePage />} />

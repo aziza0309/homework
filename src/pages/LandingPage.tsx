@@ -13,9 +13,11 @@ import { SettingsControls } from '@/components/SettingsControls';
 import { useAppSettings } from '@/context/AppSettings';
 import type { GalleryItem, Group, StaffMember } from '@/types';
 
+type PublicStaffMember = Pick<StaffMember, 'id' | 'fullName' | 'role' | 'experienceYears' | 'education' | 'bio' | 'groupId' | 'groupName' | 'photoUrl'>;
+
 interface LandingPayload {
   groups: Group[];
-  staff: StaffMember[];
+  staff: PublicStaffMember[];
   gallery: GalleryItem[];
   stats: {
     activeChildrenCount: number;
