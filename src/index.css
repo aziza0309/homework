@@ -50,3 +50,58 @@
 .animate-float-slow {
   animation: floatSlow 5s ease-in-out infinite;
 }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] [class~="bg-[#FDFBF7]"],
+html[data-theme="dark"] [class~="bg-[#F7F5F0]"],
+html[data-theme="dark"] .bg-stone-50 {
+  background-color: #1e293b !important;
+}
+
+html[data-theme="dark"] .bg-stone-100,
+html[data-theme="dark"] .bg-amber-50,
+html[data-theme="dark"] .bg-emerald-50,
+html[data-theme="dark"] .bg-sky-50,
+html[data-theme="dark"] .bg-violet-50,
+html[data-theme="dark"] .bg-rose-50,
+html[data-theme="dark"] .bg-orange-50,
+html[data-theme="dark"] .bg-indigo-50,
+html[data-theme="dark"] .bg-pink-50,
+html[data-theme="dark"] .bg-teal-50 {
+  background-color: #263449 !important;
+}
+
+html[data-theme="dark"] .text-slate-900,
+html[data-theme="dark"] .text-slate-800,
+html[data-theme="dark"] .text-slate-700,
+html[data-theme="dark"] .text-slate-600 {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .text-slate-500,
+html[data-theme="dark"] .text-slate-400 {
+  color: #a7b3c5 !important;
+}
+
+html[data-theme="dark"] [class*="border-stone-"],
+html[data-theme="dark"] [class*="border-slate-200"] {
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  color-scheme: dark;
+  background-color: #172033;
+  color: #e2e8f0;
+  border-color: #475569;
+}

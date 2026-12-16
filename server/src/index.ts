@@ -3,7 +3,8 @@ import cors from 'cors';
 import path from 'node:path';
 import fs from 'node:fs';
 import { db, initDatabase, getTodayWeekday } from './db.ts';
-import { dispatchTelegramNotification, getTelegramConfig, processBotCommand } from './telegram.ts';
+import { dispatchTelegramNotification, getTelegramConfig } from './telegram.ts';
+import telegramRouter from './routes/telegram.ts';
 
 initDatabase();
 
@@ -12,6 +13,7 @@ const PORT = Number(process.env.PORT || 3001);
 
 app.use(cors());
 app.use(express.json({ limit: '5mb' }));
+app.use('/api/telegram', telegramRouter);
 
 // Helper to map snake_case DB rows to clean camelCase objects
 function mapChild(r: Record<string, unknown>) {
@@ -1142,73 +1144,6 @@ app.post('/api/gallery', (req: Request, res: Response) => {
 app.delete('/api/gallery/:id', (req: Request, res: Response) => {
   db.prepare('DELETE FROM gallery_items WHERE id = ?').run(Number(req.params.id));
   res.json({ ok: true });
-});
-
-// ==================== TELEGRAM BOT ====================
-app.get('/api/telegram', (_req: Request, res: Response) => {
-  const cfg = getTelegramConfig();
-  const logs = db.prepare('SELECT * FROM telegram_logs ORDER BY id DESC LIMIT 40').all() as Record<string, unknown>[];
-  res.json({
-    config: {
-      botUsername: cfg.bot_username,
-      botToken: cfg.bot_token,
-      defaultChatId: cfg.default_chat_id,
-      isEnabled: Boolean(cfg.is_enabled),
-      notifyNewLead: Boolean(cfg.notify_new_lead),
-      notifyPayment: Boolean(cfg.notify_payment),
-      notifyDebtReminder: Boolean(cfg.notify_debt_reminder),
-      notifyDailyReport: Boolean(cfg.notify_daily_report),
-    },
-    logs: logs.map((l) => ({
-      id: l.id,
-      direction: l.direction,
-      chatId: l.chat_id,
-      recipient: l.recipient,
-      message: l.message,
-      status: l.status,
-      createdAt: l.created_at,
-    })),
-  });
-});
-
-app.put('/api/telegram/config', (req: Request, res: Response) => {
-  const b = req.body;
-  db.prepare(`
-    UPDATE telegram_config SET
-      bot_username = ?, bot_token = ?, default_chat_id = ?, is_enabled = ?,
-      notify_new_lead = ?, notify_payment = ?, notify_debt_reminder = ?, notify_daily_report = ?
-    WHERE id = 1
-  `).run(
-    b.botUsername || '@SunnyIslandKinderBot',
-    b.botToken || '',
-    b.defaultChatId || '',
-    b.isEnabled ? 1 : 0,
-    b.notifyNewLead ? 1 : 0,
-    b.notifyPayment ? 1 : 0,
-    b.notifyDebtReminder ? 1 : 0,
-    b.notifyDailyReport ? 1 : 0
-  );
-  res.json({ ok: true });
-});
-
-app.post('/api/telegram/send', async (req: Request, res: Response) => {
-  const { recipient = 'Все родители', chatId, message } = req.body;
-  if (!message) {
-    res.status(400).json({ error: 'Введите текст сообщения' });
-    return;
-  }
-  const result = await dispatchTelegramNotification(recipient, message, chatId || undefined);
-  res.json({ ok: true, ...result });
-});
-
-app.post('/api/telegram/simulate', (req: Request, res: Response) => {
-  const { command, senderName, chatId } = req.body;
-  if (!command) {
-    res.status(400).json({ error: 'Введите команду' });
-    return;
-  }
-  const reply = processBotCommand(command, senderName || 'Администратор', chatId || '@admin_test');
-  res.json({ reply });
 });
 
 // Serve static build in production if dist/ exists

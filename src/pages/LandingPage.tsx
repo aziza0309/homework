@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Sun, ShieldCheck, HeartHandshake, Utensils, Sparkles, MapPin, Phone, Mail, Clock,
   ArrowRight, Users, GraduationCap, Calendar, CheckCircle2, Send, LayoutDashboard,
@@ -9,6 +9,8 @@ import { api } from '@/lib/api';
 import { formatCurrency } from '@/lib/format';
 import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
+import { SettingsControls } from '@/components/SettingsControls';
+import { useAppSettings } from '@/context/AppSettings';
 import type { GalleryItem, Group, StaffMember } from '@/types';
 
 interface LandingPayload {
@@ -33,6 +35,17 @@ const DAILY_SCHEDULE = [
 
 export default function LandingPage() {
   const { showToast } = useToast();
+  const { pathname } = useLocation();
+  const { t } = useAppSettings();
+  const currentPage = pathname === '/about'
+    ? 'about'
+    : pathname === '/gallery'
+      ? 'gallery'
+      : pathname === '/team'
+        ? 'team'
+        : pathname === '/contacts'
+          ? 'contacts'
+          : 'home';
   const [data, setData] = useState<LandingPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [galleryCategory, setGalleryCategory] = useState('Все');
@@ -90,7 +103,7 @@ export default function LandingPage() {
       {/* Top Navigation */}
       <header className="sticky top-0 z-40 bg-[#FDFBF7]/90 backdrop-blur-md border-b border-stone-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
-          <a href="#hero" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-3 group">
             <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-md shadow-amber-500/20 group-hover:scale-105 transition-transform">
               <Sun className="w-6 h-6" />
             </div>
@@ -99,32 +112,33 @@ export default function LandingPage() {
                 Солнечный Остров
               </span>
               <span className="text-[11px] font-semibold text-amber-700 tracking-wide uppercase">
-                Частный детский сад
+                {t('Частный детский сад')}
               </span>
             </div>
-          </a>
+          </Link>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
-            <a href="#hero" className="hover:text-amber-600 transition-colors">Главная</a>
-            <a href="#about" className="hover:text-amber-600 transition-colors">О детском саде</a>
-            <a href="#gallery" className="hover:text-amber-600 transition-colors">Галерея</a>
-            <a href="#staff" className="hover:text-amber-600 transition-colors">Сотрудники</a>
-            <a href="#contacts" className="hover:text-amber-600 transition-colors">Контакты</a>
+            <Link to="/" className="hover:text-amber-600 transition-colors">{t('Главная')}</Link>
+            <Link to="/about" className="hover:text-amber-600 transition-colors">{t('О детском саде')}</Link>
+            <Link to="/gallery" className="hover:text-amber-600 transition-colors">{t('Галерея')}</Link>
+            <Link to="/team" className="hover:text-amber-600 transition-colors">{t('Сотрудники')}</Link>
+            <Link to="/contacts" className="hover:text-amber-600 transition-colors">{t('Контакты')}</Link>
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <SettingsControls />
             <Link
               to="/admin"
               className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-slate-700 hover:bg-stone-100 text-xs font-bold transition-colors"
             >
               <LayoutDashboard className="w-4 h-4 text-amber-600" />
-              Панель админа
+              <span className="hidden xl:inline">{t('Панель админа')}</span>
             </Link>
             <button
               onClick={() => openEnrollWithGroup()}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer"
             >
-              Записаться
+              {t('Записаться')}
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
@@ -140,19 +154,20 @@ export default function LandingPage() {
         {/* Mobile Nav */}
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-stone-200 bg-white px-4 py-4 flex flex-col gap-3 text-sm font-semibold">
-            <a href="#hero" onClick={() => setMobileMenuOpen(false)} className="py-1">Главная</a>
-            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-1">О детском саде</a>
-            <a href="#gallery" onClick={() => setMobileMenuOpen(false)} className="py-1">Галерея</a>
-            <a href="#staff" onClick={() => setMobileMenuOpen(false)} className="py-1">Сотрудники</a>
-            <a href="#contacts" onClick={() => setMobileMenuOpen(false)} className="py-1">Контакты</a>
+            <Link to="/" onClick={() => setMobileMenuOpen(false)} className="py-1">{t('Главная')}</Link>
+            <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="py-1">{t('О детском саде')}</Link>
+            <Link to="/gallery" onClick={() => setMobileMenuOpen(false)} className="py-1">{t('Галерея')}</Link>
+            <Link to="/team" onClick={() => setMobileMenuOpen(false)} className="py-1">{t('Сотрудники')}</Link>
+            <Link to="/contacts" onClick={() => setMobileMenuOpen(false)} className="py-1">{t('Контакты')}</Link>
             <Link to="/admin" className="inline-flex items-center gap-2 py-2 text-amber-700 font-bold">
-              <LayoutDashboard className="w-4 h-4" /> Перейти в Панель администратора
+              <LayoutDashboard className="w-4 h-4" /> {t('Панель администратора')}
             </Link>
           </div>
         )}
       </header>
 
       {/* SECTION 1: ГЛАВНАЯ (HERO) */}
+      {currentPage === 'home' && (
       <section id="hero" className="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28">
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-amber-200/40 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-40 -left-24 w-80 h-80 bg-emerald-200/35 rounded-full blur-3xl pointer-events-none" />
@@ -162,18 +177,18 @@ export default function LandingPage() {
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100/80 border border-amber-200 text-amber-900 text-xs font-bold">
                 <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                Лицензированный частный сад · Набор на 2026/27 год открыт
+                {t('Лицензированный частный сад · Набор на 2026/27 год открыт')}
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-black text-slate-900 leading-[1.08] tracking-tight">
-                Пространство счастливого детства от{' '}
+                {t('Пространство счастливого детства от')}{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-600">
-                  1,5 до 7 лет
+                  {t('1,5 до 7 лет')}
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                Камерные группы до 15 детей, билингвальная среда, Монтессори-подход, собственная кухня и заботливые педагоги. Место, куда ребёнок бежит с улыбкой каждое утро.
+                {t('Камерные группы до 15 детей, билингвальная среда, Монтессори-подход, собственная кухня и заботливые педагоги. Место, куда ребёнок бежит с улыбкой каждое утро.')}
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -181,15 +196,15 @@ export default function LandingPage() {
                   onClick={() => openEnrollWithGroup()}
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold shadow-lg shadow-amber-500/25 transition-all cursor-pointer"
                 >
-                  Записаться на экскурсию
+                  {t('Записаться на экскурсию')}
                   <ChevronRight className="w-5 h-5" />
                 </button>
-                <a
-                  href="#about"
+                <Link
+                  to="/about"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white border border-stone-300 hover:border-amber-400 text-slate-800 font-bold transition-colors"
                 >
-                  Узнать о программах
-                </a>
+                  {t('Узнать о программах')}
+                </Link>
               </div>
 
               {/* Live metrics from DB */}
@@ -198,19 +213,19 @@ export default function LandingPage() {
                   <div className="font-display text-2xl sm:text-3xl font-black text-slate-900 font-mono-num">
                     {data?.stats.activeChildrenCount ?? 12}+
                   </div>
-                  <div className="text-xs text-slate-500 font-medium mt-0.5">Счастливых детей в саду</div>
+                  <div className="text-xs text-slate-500 font-medium mt-0.5">{t('Счастливых детей в саду')}</div>
                 </div>
                 <div>
                   <div className="font-display text-2xl sm:text-3xl font-black text-emerald-600 font-mono-num">
                     {data?.stats.groupsCount ?? 4}
                   </div>
-                  <div className="text-xs text-slate-500 font-medium mt-0.5">Возрастных группы</div>
+                  <div className="text-xs text-slate-500 font-medium mt-0.5">{t('Возрастных группы')}</div>
                 </div>
                 <div>
                   <div className="font-display text-2xl sm:text-3xl font-black text-amber-600 font-mono-num">
                     5×
                   </div>
-                  <div className="text-xs text-slate-500 font-medium mt-0.5">Питание со своей кухни</div>
+                  <div className="text-xs text-slate-500 font-medium mt-0.5">{t('Питание со своей кухни')}</div>
                 </div>
               </div>
             </div>
@@ -251,17 +266,19 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* SECTION 2: О ДЕТСКОМ САДЕ */}
+      {currentPage === 'about' && (
       <section id="about" className="py-20 bg-white border-y border-stone-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <div className="max-w-2xl">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-amber-600">О детском саде</span>
+            <span className="text-xs font-extrabold uppercase tracking-widest text-amber-600">{t('О детском саде')}</span>
             <h2 className="font-display text-3xl sm:text-4xl font-black text-slate-900 mt-2">
-              Бережное развитие без давления и спешки
+              {t('Бережное развитие без давления и спешки')}
             </h2>
             <p className="text-slate-600 mt-3 text-base leading-relaxed">
-              Мы объединили классическую педагогику, элементы Монтессори-среды, ежедневный английский и заботу о здоровье каждого малыша.
+              {t('Мы объединили классическую педагогику, элементы Монтессори-среды, ежедневный английский и заботу о здоровье каждого малыша.')}
             </p>
           </div>
 
@@ -300,8 +317,8 @@ export default function LandingPage() {
                 <div className={`w-12 h-12 rounded-2xl border flex items-center justify-center mb-4 ${item.color}`}>
                   <item.icon className="w-6 h-6" />
                 </div>
-                <h3 className="font-display text-lg font-extrabold text-slate-900">{item.title}</h3>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">{item.desc}</p>
+                <h3 className="font-display text-lg font-extrabold text-slate-900">{t(item.title)}</h3>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed">{t(item.desc)}</p>
               </div>
             ))}
           </div>
@@ -311,10 +328,10 @@ export default function LandingPage() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <h3 className="font-display text-2xl sm:text-3xl font-black text-slate-900">
-                  Возрастные группы и стоимость
+                  {t('Возрастные группы и стоимость')}
                 </h3>
                 <p className="text-sm text-slate-500 mt-1">
-                  Данные синхронизируются с базой сада в реальном времени — количество свободных мест всегда актуально
+                  {t('Данные синхронизируются с базой сада в реальном времени — количество свободных мест всегда актуально')}
                 </p>
               </div>
             </div>
@@ -343,7 +360,7 @@ export default function LandingPage() {
                             {group.ageRange}
                           </span>
                           <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
-                            Мест: {freeSpots} из {group.capacity}
+                            {t('Мест:')} {freeSpots} / {group.capacity}
                           </span>
                         </div>
                         <h4 className="font-display text-xl font-black text-slate-900">Группа «{group.name}»</h4>
@@ -358,7 +375,7 @@ export default function LandingPage() {
 
                       <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
                         <div>
-                          <div className="text-[11px] text-slate-400 font-semibold uppercase">В месяц</div>
+                          <div className="text-[11px] text-slate-400 font-semibold uppercase">{t('В месяц')}</div>
                           <div className="font-display text-lg font-black text-slate-900 font-mono-num">
                             {formatCurrency(group.monthlyFee)}
                           </div>
@@ -367,7 +384,7 @@ export default function LandingPage() {
                           onClick={() => openEnrollWithGroup(group.name)}
                           className="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-colors cursor-pointer"
                         >
-                          Записаться
+                          {t('Записаться')}
                         </button>
                       </div>
                     </div>
@@ -384,31 +401,33 @@ export default function LandingPage() {
                 <Calendar className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-display text-2xl font-black text-slate-900">Распорядок дня</h3>
-                <p className="text-xs text-slate-500">Сбалансированное чередование игр, обучения, прогулок и отдыха</p>
+                <h3 className="font-display text-2xl font-black text-slate-900">{t('Распорядок дня')}</h3>
+                <p className="text-xs text-slate-500">{t('Сбалансированное чередование игр, обучения, прогулок и отдыха')}</p>
               </div>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {DAILY_SCHEDULE.map((slot) => (
                 <div key={slot.time} className="bg-white p-4 rounded-2xl border border-stone-200/70">
                   <div className="text-xs font-bold text-amber-600 font-mono-num">{slot.time}</div>
-                  <div className="font-display font-extrabold text-slate-900 mt-1">{slot.title}</div>
-                  <div className="text-xs text-slate-600 mt-1.5 leading-relaxed">{slot.desc}</div>
+                  <div className="font-display font-extrabold text-slate-900 mt-1">{t(slot.title)}</div>
+                  <div className="text-xs text-slate-600 mt-1.5 leading-relaxed">{t(slot.desc)}</div>
                 </div>
               ))}
             </div>
           </div>
         </div>
       </section>
+      )}
 
       {/* SECTION 3: ГАЛЕРЕЯ */}
+      {currentPage === 'gallery' && (
       <section id="gallery" className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-widest text-amber-600">Галерея</span>
+              <span className="text-xs font-extrabold uppercase tracking-widest text-amber-600">{t('Галерея')}</span>
               <h2 className="font-display text-3xl sm:text-4xl font-black text-slate-900 mt-2">
-                Атмосфера нашего детского сада
+                {t('Атмосфера нашего детского сада')}
               </h2>
             </div>
 
@@ -458,17 +477,19 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* SECTION 4: СОТРУДНИКИ (ВОСПИТАТЕЛИ / ПЕДАГОГИ) */}
+      {currentPage === 'team' && (
       <section id="staff" className="py-20 bg-white border-y border-stone-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-amber-600">Наша команда</span>
+            <span className="text-xs font-extrabold uppercase tracking-widest text-amber-600">{t('Сотрудники')}</span>
             <h2 className="font-display text-3xl sm:text-4xl font-black text-slate-900 mt-2">
-              Воспитатели и педагоги
+            {t('Воспитатели и педагоги')}
             </h2>
             <p className="text-slate-600 mt-3 text-base">
-              Люди с профильным педагогическим образованием, горящими глазами и искренней любовью к детям.
+              {t('Люди с профильным педагогическим образованием, горящими глазами и искренней любовью к детям.')}
             </p>
           </div>
 
@@ -487,7 +508,7 @@ export default function LandingPage() {
                     />
                     <div>
                       <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">
-                        Стаж {person.experienceYears} лет
+                        {t('Стаж')} {person.experienceYears} {t('лет')}
                       </span>
                       <h3 className="font-display text-lg font-black text-slate-900 mt-1.5 leading-snug">
                         {person.fullName}
@@ -501,11 +522,11 @@ export default function LandingPage() {
 
                 <div className="mt-5 pt-4 border-t border-stone-200/70 space-y-1 text-xs text-slate-500">
                   <div>
-                    <span className="font-semibold text-slate-700">Образование:</span> {person.education || 'Высшее педагогическое'}
+                    <span className="font-semibold text-slate-700">{t('Образование:')}</span> {person.education || 'Высшее педагогическое'}
                   </div>
                   {person.groupName && (
                     <div>
-                      <span className="font-semibold text-slate-700">Группа:</span> «{person.groupName}»
+                      <span className="font-semibold text-slate-700">{t('Группа:')}</span> «{person.groupName}»
                     </div>
                   )}
                 </div>
@@ -514,19 +535,21 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* SECTION 5: КОНТАКТНАЯ ИНФОРМАЦИЯ И ФОРМА ЗАПИСИ */}
+      {currentPage === 'contacts' && (
       <section id="contacts" className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 items-stretch">
             <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
               <div>
-                <span className="text-xs font-extrabold uppercase tracking-widest text-amber-600">Контакты</span>
+                <span className="text-xs font-extrabold uppercase tracking-widest text-amber-600">{t('Контакты')}</span>
                 <h2 className="font-display text-3xl sm:text-4xl font-black text-slate-900 mt-2">
-                  Приходите к нам на знакомство
+                  {t('Приходите к нам на знакомство')}
                 </h2>
                 <p className="text-slate-600 mt-3 text-sm leading-relaxed">
-                  Мы с радостью проведём индивидуальную экскурсию по группам, познакомим с воспитателями и ответим на все вопросы.
+                  {t('Мы с радостью проведём индивидуальную экскурсию по группам, познакомим с воспитателями и ответим на все вопросы.')}
                 </p>
               </div>
 
@@ -536,7 +559,7 @@ export default function LandingPage() {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-slate-400 uppercase">Адрес</div>
+                    <div className="text-xs font-bold text-slate-400 uppercase">{t('Адрес')}</div>
                     <div className="font-bold text-slate-900 text-sm">г. Москва, ул. Солнечная, д. 14 (м. Ботанический сад)</div>
                   </div>
                 </div>
@@ -546,7 +569,7 @@ export default function LandingPage() {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-slate-400 uppercase">Телефон и мессенджеры</div>
+                    <div className="text-xs font-bold text-slate-400 uppercase">{t('Телефон и мессенджеры')}</div>
                     <div className="font-bold text-slate-900 text-sm font-mono-num">+7 (495) 987-65-43</div>
                     <div className="text-xs text-slate-500 mt-0.5">Telegram: @SunnyIslandKinderBot</div>
                   </div>
@@ -555,12 +578,12 @@ export default function LandingPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-white p-4 rounded-2xl border border-stone-200/80">
                     <Clock className="w-5 h-5 text-sky-600 mb-2" />
-                    <div className="text-xs font-bold text-slate-400 uppercase">Режим работы</div>
+                    <div className="text-xs font-bold text-slate-400 uppercase">{t('Режим работы')}</div>
                     <div className="font-bold text-slate-900 text-sm mt-0.5">Пн–Пт 07:30–20:00</div>
                   </div>
                   <div className="bg-white p-4 rounded-2xl border border-stone-200/80">
                     <Mail className="w-5 h-5 text-violet-600 mb-2" />
-                    <div className="text-xs font-bold text-slate-400 uppercase">Почта</div>
+                    <div className="text-xs font-bold text-slate-400 uppercase">{t('Почта')}</div>
                     <div className="font-bold text-slate-900 text-sm mt-0.5 truncate">hello@sunnyisland.ru</div>
                   </div>
                 </div>
@@ -571,7 +594,7 @@ export default function LandingPage() {
             <div className="lg:col-span-7 bg-white rounded-[32px] border border-stone-200/90 p-6 sm:p-8 shadow-xl shadow-stone-200/40">
               <div className="flex items-center justify-between gap-4 mb-6">
                 <div>
-                  <h3 className="font-display text-2xl font-black text-slate-900">Запись на экскурсию</h3>
+                  <h3 className="font-display text-2xl font-black text-slate-900">{t('Запись на экскурсию')}</h3>
                   <p className="text-xs text-slate-500 mt-1">
                     Заявка сразу попадёт в Панель администратора и уведомит дежурного в Telegram
                   </p>
@@ -600,7 +623,7 @@ export default function LandingPage() {
               ) : (
                 <form onSubmit={handleLeadSubmit} className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1.5">Ваше имя *</label>
+                    <label className="block text-xs font-bold text-slate-600 mb-1.5">{t('Ваше имя *')}</label>
                     <input
                       required
                       value={form.parentName}
@@ -610,7 +633,7 @@ export default function LandingPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1.5">Телефон *</label>
+                    <label className="block text-xs font-bold text-slate-600 mb-1.5">{t('Телефон *')}</label>
                     <input
                       required
                       value={form.phone}
@@ -620,7 +643,7 @@ export default function LandingPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1.5">Имя ребёнка *</label>
+                    <label className="block text-xs font-bold text-slate-600 mb-1.5">{t('Имя ребёнка *')}</label>
                     <input
                       required
                       value={form.childName}
@@ -630,7 +653,7 @@ export default function LandingPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1.5">Возраст ребёнка *</label>
+                    <label className="block text-xs font-bold text-slate-600 mb-1.5">{t('Возраст ребёнка *')}</label>
                     <input
                       required
                       value={form.childAge}
@@ -640,7 +663,7 @@ export default function LandingPage() {
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-600 mb-1.5">Желаемая группа</label>
+                    <label className="block text-xs font-bold text-slate-600 mb-1.5">{t('Желаемая группа')}</label>
                     <select
                       value={form.preferredGroup}
                       onChange={(e) => setForm({ ...form, preferredGroup: e.target.value })}
@@ -655,7 +678,7 @@ export default function LandingPage() {
                     </select>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-600 mb-1.5">Комментарий или вопросы</label>
+                    <label className="block text-xs font-bold text-slate-600 mb-1.5">{t('Комментарий или вопросы')}</label>
                     <textarea
                       rows={3}
                       value={form.message}
@@ -680,6 +703,7 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Footer */}
       <footer className="bg-slate-900 text-slate-300 py-10">
@@ -690,9 +714,9 @@ export default function LandingPage() {
             <span className="text-slate-500">· © 2026 Частный детский сад</span>
           </div>
           <div className="flex items-center gap-5">
-            <a href="#about" className="hover:text-white">О саде</a>
-            <a href="#gallery" className="hover:text-white">Галерея</a>
-            <a href="#staff" className="hover:text-white">Педагоги</a>
+            <Link to="/about" className="hover:text-white">{t('О детском саде')}</Link>
+            <Link to="/gallery" className="hover:text-white">{t('Галерея')}</Link>
+            <Link to="/team" className="hover:text-white">{t('Сотрудники')}</Link>
             <Link to="/admin" className="text-amber-400 hover:text-amber-300 font-bold">
               Панель администратора →
             </Link>

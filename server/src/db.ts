@@ -185,6 +185,7 @@ export function initDatabase(): void {
     );
   `);
 
+  db.prepare("UPDATE telegram_config SET bot_token = '' WHERE bot_token <> ''").run();
   seedIfEmpty();
 }
 

@@ -1,6 +1,7 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ToastProvider } from '@/components/ui/Toast';
+import { AppSettingsProvider } from '@/context/AppSettings';
 import LandingPage from '@/pages/LandingPage';
 import AdminLayout from '@/pages/admin/AdminLayout';
 import DashboardPage from '@/pages/admin/DashboardPage';
@@ -19,32 +20,49 @@ import ActivitiesPage from '@/pages/admin/ActivitiesPage';
 import StaffPage from '@/pages/admin/StaffPage';
 import TelegramPage from '@/pages/admin/TelegramPage';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [pathname]);
+
+  return null;
+}
+
 export default function App() {
   return (
-    <ToastProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<DashboardPage />} />
-            <Route path="children" element={<ChildrenPage />} />
-            <Route path="children/:id" element={<ChildProfilePage />} />
-            <Route path="groups" element={<GroupsPage />} />
-            <Route path="attendance" element={<AttendancePage />} />
-            <Route path="payments" element={<PaymentsPage />} />
-            <Route path="debtors" element={<DebtorsPage />} />
-            <Route path="cashbox" element={<CashboxPage />} />
-            <Route path="expenses" element={<ExpensesPage />} />
-            <Route path="analytics" element={<AnalyticsPage />} />
-            <Route path="inventory" element={<InventoryPage />} />
-            <Route path="menu" element={<MenuPage />} />
-            <Route path="activities" element={<ActivitiesPage />} />
-            <Route path="staff" element={<StaffPage />} />
-            <Route path="telegram" element={<TelegramPage />} />
-          </Route>
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
-    </ToastProvider>
+    <AppSettingsProvider>
+      <ToastProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/about" element={<LandingPage />} />
+            <Route path="/gallery" element={<LandingPage />} />
+            <Route path="/team" element={<LandingPage />} />
+            <Route path="/contacts" element={<LandingPage />} />
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<DashboardPage />} />
+              <Route path="children" element={<ChildrenPage />} />
+              <Route path="children/:id" element={<ChildProfilePage />} />
+              <Route path="groups" element={<GroupsPage />} />
+              <Route path="attendance" element={<AttendancePage />} />
+              <Route path="payments" element={<PaymentsPage />} />
+              <Route path="debtors" element={<DebtorsPage />} />
+              <Route path="cashbox" element={<CashboxPage />} />
+              <Route path="expenses" element={<ExpensesPage />} />
+              <Route path="analytics" element={<AnalyticsPage />} />
+              <Route path="inventory" element={<InventoryPage />} />
+              <Route path="menu" element={<MenuPage />} />
+              <Route path="activities" element={<ActivitiesPage />} />
+              <Route path="staff" element={<StaffPage />} />
+              <Route path="telegram" element={<TelegramPage />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </ToastProvider>
+    </AppSettingsProvider>
   );
 }

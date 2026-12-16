@@ -177,7 +177,7 @@ export interface GalleryItem {
 
 export interface TelegramConfig {
   botUsername: string;
-  botToken: string;
+  hasBotToken: boolean;
   defaultChatId: string;
   isEnabled: boolean;
   notifyNewLead: boolean;

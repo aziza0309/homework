@@ -5,6 +5,8 @@ import {
   AlertTriangle, Wallet, Receipt, BarChart3, UtensilsCrossed, Palette,
   UserCheck, Package, Bot, ExternalLink, Menu, X
 } from 'lucide-react';
+import { SettingsControls } from '@/components/SettingsControls';
+import { useAppSettings } from '@/context/AppSettings';
 
 interface NavGroup {
   label: string;
@@ -73,6 +75,7 @@ const PAGE_TITLES: Record<string, string> = {
 export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
+  const { t } = useAppSettings();
 
   const currentTitle =
     location.pathname.startsWith('/admin/children/')
@@ -103,7 +106,7 @@ export default function AdminLayout() {
         {NAV_GROUPS.map((group) => (
           <div key={group.label}>
             <div className="px-3 mb-2 text-[10px] font-extrabold uppercase tracking-widest text-slate-500">
-              {group.label}
+              {t(group.label)}
             </div>
             <div className="space-y-1">
               {group.items.map((item) => (
@@ -121,7 +124,7 @@ export default function AdminLayout() {
                   }
                 >
                   <item.icon className="w-4 h-4 shrink-0" />
-                  <span className="truncate">{item.label}</span>
+                  <span className="truncate">{t(item.label)}</span>
                 </NavLink>
               ))}
             </div>
@@ -134,7 +137,7 @@ export default function AdminLayout() {
           to="/"
           className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-bold text-slate-200 transition-colors"
         >
-          <span>Публичный лендинг</span>
+          <span>{t('Публичный лендинг')}</span>
           <ExternalLink className="w-3.5 h-3.5 text-amber-400" />
         </Link>
       </div>
@@ -170,7 +173,7 @@ export default function AdminLayout() {
               <Menu className="w-5 h-5" />
             </button>
             <h1 className="font-display text-lg sm:text-xl font-black text-slate-900 truncate">
-              {currentTitle}
+              {t(currentTitle)}
             </h1>
           </div>
 
@@ -180,17 +183,18 @@ export default function AdminLayout() {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-slate-700 transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5 text-amber-600" />
-              <span className="hidden sm:inline">На сайт</span>
+              <span className="hidden sm:inline">{t('На сайт')}</span>
             </Link>
             <div className="flex items-center gap-2 pl-2 border-l border-stone-200">
               <div className="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-black text-xs">
                 АД
               </div>
               <div className="hidden sm:block text-xs">
-                <div className="font-bold text-slate-800 leading-none">Администратор</div>
-                <div className="text-[11px] text-slate-400 mt-0.5">Полный доступ</div>
+                <div className="font-bold text-slate-800 leading-none">{t('Администратор')}</div>
+                <div className="text-[11px] text-slate-400 mt-0.5">{t('Полный доступ')}</div>
               </div>
             </div>
+            <SettingsControls />
           </div>
         </header>
 

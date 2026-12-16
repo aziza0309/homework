@@ -127,15 +127,10 @@ export default function TelegramPage() {
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Bot Token (от @BotFather, опционально)</label>
-              <input
-                type="password"
-                value={config.botToken}
-                onChange={(e) => setConfig({ ...config, botToken: e.target.value })}
-                placeholder="123456789:ABCdef... (оставьте пустым для локального режима)"
-                className="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-mono-num"
-              />
+            <div className={`rounded-xl border px-3.5 py-3 text-xs ${config.hasBotToken ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-900'}`}>
+              {config.hasBotToken
+                ? 'Токен задан только на сервере через переменную TELEGRAM_BOT_TOKEN.'
+                : 'Токен не настроен. Для реальной отправки задайте TELEGRAM_BOT_TOKEN на сервере; поле токена намеренно не передаётся в браузер.'}
             </div>
 
             <div className="grid sm:grid-cols-2 gap-2.5 pt-2">

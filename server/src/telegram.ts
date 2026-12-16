@@ -26,10 +26,11 @@ export async function dispatchTelegramNotification(
 
   let status: 'delivered' | 'simulated' | 'failed' = 'simulated';
 
-  if (cfg.is_enabled && cfg.bot_token && cfg.bot_token.trim().length > 10) {
+  const botToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  if (cfg.is_enabled && botToken) {
     try {
       const targetChat = chatId.startsWith('@') ? chatId : chatId;
-      const resp = await fetch(`https://api.telegram.org/bot${cfg.bot_token.trim()}/sendMessage`, {
+      const resp = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
